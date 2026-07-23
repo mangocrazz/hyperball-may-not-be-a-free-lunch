@@ -1,0 +1,11 @@
+dataset,role,run_name,optimizer,schedule,seed,world_size,expected_steps,observed_steps,event_files,event_bytes,source_run
+effective_lr_schedule,optimizer trajectory,muon-seed0-steps5000,Muon,Native schedulers,0,8,5000,5000,3,941511025,tb_logs/muon3_efflr_alignstep_pr343_v2/muon-seed0-steps5000
+effective_lr_schedule,optimizer trajectory,muonwd-seed0-steps5000,Muon + WD,Native schedulers,0,8,5000,5000,3,921261039,tb_logs/muon3_efflr_alignstep_pr343_v2/muonwd-seed0-steps5000
+effective_lr_schedule,optimizer trajectory,muonh-seed0-steps5000,MuonH,Native schedulers,0,8,5000,5000,2,915631385,tb_logs/muon3_efflr_alignstep_pr343_v2/muonh-seed0-steps5000
+effective_lr_schedule,optimizer trajectory,muon-seed0-steps3040,Muon,Shared power 1.2,0,8,3040,3040,1,555284634,tb_logs/muon3_efflr_power12_8gpu/muon-seed0-steps3040
+effective_lr_schedule,optimizer trajectory,muonwd-seed0-steps3040,Muon + WD,Shared power 1.2,0,8,3040,3040,1,555284641,tb_logs/muon3_efflr_power12_8gpu/muonwd-seed0-steps3040
+effective_lr_schedule,optimizer trajectory,muonh-seed0-steps3040,MuonH,Shared power 1.2,0,8,3040,3040,1,555284636,tb_logs/muon3_efflr_power12_8gpu/muonh-seed0-steps3040
+hyperball_conversion,target reference,reference_muonwd-seed0-steps3250,Muon + WD,MuonWD target -> MuonH candidate,0,8,3250,3250,1,578645658,tb_logs/muonwd_muonh_layerwise_alignment_20260721/steps3250/reference_muonwd-seed0-steps3250
+hyperball_conversion,converted candidate,muonh_matches_muonwd-seed0-steps3250-qaware20,MuonH,MuonWD target -> MuonH candidate,0,8,3250,3250,1,1183731177,tb_logs/muonwd_muonh_layerwise_alignment_20260721/steps3250/muonh_matches_muonwd-seed0-steps3250-qaware20
+hyperball_conversion,target reference,reference_muonh-seed0-steps3250,MuonH,MuonH target -> MuonWD candidate,0,8,3250,3250,1,578645656,tb_logs/muonwd_muonh_layerwise_alignment_20260721/steps3250/reference_muonh-seed0-steps3250
+hyperball_conversion,converted candidate,muonwd_matches_muonh-seed0-steps3250-closedform,Muon + WD,MuonH target -> MuonWD candidate,0,8,3250,3250,1,1183731176,tb_logs/muonwd_muonh_layerwise_alignment_20260721/steps3250/muonwd_matches_muonh-seed0-steps3250-closedform

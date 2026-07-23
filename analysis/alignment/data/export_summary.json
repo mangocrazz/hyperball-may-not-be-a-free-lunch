@@ -1,0 +1,37 @@
+{
+  "alignment_lr_factor_rows": 6500,
+  "effective_lr_schedule_rows": 24120,
+  "exported_at_utc": "2026-07-22",
+  "files": {
+    "alignment_lr_factor.csv": {
+      "bytes": 2845095,
+      "sha256": "7c0cbe5e52f9415e9bc3a7cea6bc64f3465a8e2274a417c6661b0008a187ab8a"
+    },
+    "effective_lr_schedule.csv": {
+      "bytes": 5613231,
+      "sha256": "88ed3cc19fafe18ca9e465e4f382d13074a0db3b6bcde852b7ee9f3c90ad9a20"
+    },
+    "hyperball_conversion.csv": {
+      "bytes": 4441857,
+      "sha256": "4eb3dcbc108fb14f53c94966f2bc73953a9db2b72b939877ce419263e7da150d"
+    },
+    "nominal_effective_lr_identical_provenance.csv": {
+      "bytes": 667,
+      "sha256": "9dec730d01eebbabb3073b318b2b4aad8d1ddee5cd770b4464a3038740434a8e"
+    },
+    "nominal_effective_lr_identical_schedule.csv": {
+      "bytes": 1549758,
+      "sha256": "2a43123e792d427bdaebee7037298cceda5be7dac526cf85c4708f37c05434ec"
+    },
+    "provenance.csv": {
+      "bytes": 2149,
+      "sha256": "6a4727493208d8f5ab6c9b1785ed337919e2512daa1ea6eca5554217d3e389f3"
+    }
+  },
+  "hyperball_conversion_rows": 6500,
+  "nominal_effective_lr_identical_provenance_rows": 2,
+  "nominal_effective_lr_identical_schedule_rows": 6080,
+  "provenance_rows": 10,
+  "schema_version": 2,
+  "tokens_per_step": 524288
+}

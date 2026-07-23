@@ -1,0 +1,94 @@
+"""Execute the 16/32-GPU trainer with an environment-configured power decay."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+import train_muon3_record_best_multigpu as multigpu
+
+
+BASE_TRAINER = Path(__file__).with_name("train_muon3_record_best.py")
+
+
+def _replace_once(source: str, old: str, new: str, label: str) -> str:
+    count = source.count(old)
+    if count != 1:
+        raise RuntimeError(f"expected one {label} anchor in effective trainer, found {count}")
+    return source.replace(old, new, 1)
+
+
+def build_effective_source() -> str:
+    source = multigpu.build_effective_source()
+    source = _replace_once(
+        source,
+        "def set_hparams(step):\n",
+        "def _power_decay_eta(step, warmup_steps, decay_end_step, floor_lr, peak_lr, power):\n"
+        "    if warmup_steps < 2 or warmup_steps >= decay_end_step:\n"
+        "        raise ValueError(\n"
+        "            f'invalid power-decay boundaries: warmup_steps={warmup_steps}, '\n"
+        "            f'decay_end_step={decay_end_step}'\n"
+        "        )\n"
+        "    if not 0.0 < floor_lr < peak_lr:\n"
+        "        raise ValueError(f'invalid floor_lr={floor_lr} for peak_lr={peak_lr}')\n"
+        "    if power <= 0.0:\n"
+        "        raise ValueError(f'invalid decay power={power}')\n"
+        "    if step < 0:\n"
+        "        raise ValueError(f'schedule step must be nonnegative, got {step}')\n"
+        "    if step < warmup_steps:\n"
+        "        progress = step / (warmup_steps - 1)\n"
+        "        lr = floor_lr + (peak_lr - floor_lr) * progress\n"
+        "        return lr / peak_lr\n"
+        "    if step <= decay_end_step:\n"
+        "        decay_origin = warmup_steps - 1\n"
+        "        progress = (step - decay_origin) / (decay_end_step - decay_origin)\n"
+        "        lr = floor_lr + (peak_lr - floor_lr) * (1.0 - progress ** power)\n"
+        "        return lr / peak_lr\n"
+        "    return floor_lr / peak_lr\n"
+        "\n"
+        "def set_hparams(step):\n",
+        "power-decay-function",
+    )
+    source = _replace_once(
+        source,
+        "        else:\n"
+        "            raise ValueError(f\"unknown TRACK3_MUONH_SCHEDULE={schedule!r}\")\n",
+        "        elif schedule == 'power_decay':\n"
+        "            matrix_eta = _power_decay_eta(\n"
+        "                step,\n"
+        "                int(os.environ.get('TRACK3_MUONH_WARMUP_STEPS', '100')),\n"
+        "                int(os.environ.get('TRACK3_MUONH_ZERO_STEP', '3200')),\n"
+        "                float(os.environ.get('TRACK3_MUONH_FLOOR_LR', '1e-5')),\n"
+        "                float(os.environ.get('TRACK3_MUONH_LR', '0.03')),\n"
+        "                float(os.environ.get('TRACK3_MUONH_DECAY_POWER', '0.5')),\n"
+        "            )\n"
+        "        else:\n"
+        "            raise ValueError(f\"unknown TRACK3_MUONH_SCHEDULE={schedule!r}\")\n",
+        "power-decay-branch",
+    )
+    source = _replace_once(
+        source,
+        "    \"muonh_floor_lr\": float(os.environ.get(\"TRACK3_MUONH_FLOOR_LR\", \"1e-5\")),\n",
+        "    \"muonh_floor_lr\": float(os.environ.get(\"TRACK3_MUONH_FLOOR_LR\", \"1e-5\")),\n"
+        "    \"muonh_decay_power\": float(os.environ.get(\"TRACK3_MUONH_DECAY_POWER\", \"0.5\")),\n",
+        "power-decay-checkpoint-config",
+    )
+    return source
+
+
+def main() -> None:
+    effective_source = build_effective_source()
+    compiled = compile(effective_source, str(BASE_TRAINER), "exec")
+    if os.environ.get("TRACK3_TRANSFORM_ONLY", "0") == "1":
+        print("power-decay multi-GPU transformed trainer compiled successfully")
+        return
+    namespace = {
+        "__name__": "__main__",
+        "__file__": str(BASE_TRAINER),
+        "_EFFECTIVE_SOURCE": effective_source,
+    }
+    exec(compiled, namespace)
+
+
+if __name__ == "__main__":
+    main()

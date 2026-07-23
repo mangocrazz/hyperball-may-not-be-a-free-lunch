@@ -1,0 +1,50 @@
+{
+  "deduplication": "latest wall_time per step",
+  "runs": {
+    "muonh_w100_h100_p04": {
+      "final_learning_rate": 9.999999747378752e-06,
+      "first_learning_rate": 0.017904752865433693,
+      "first_step": 510,
+      "label": "MuonH-Ours",
+      "last_step": 3250,
+      "log_dir": "legacy_tb_logs/muonh_warmup100_hold100_power04_peak003_16gpu_3250/muonh-16gpu-warmup100-hold100-peak003-power04-floor1e-5-seed1-steps3250",
+      "point_count": 846,
+      "tag": "lr/matrix"
+    },
+    "muonh_w100_p05": {
+      "final_learning_rate": 9.999999747378752e-06,
+      "first_learning_rate": 0.019095204770565033,
+      "first_step": 510,
+      "label": "MuonH-Z",
+      "last_step": 3250,
+      "log_dir": "legacy_tb_logs/muonh_power05_peak003_16gpu_3250/muonh-16gpu-warmup100-peak003-power05-floor1e-5-seed1-steps3250",
+      "point_count": 846,
+      "tag": "lr/matrix"
+    },
+    "standard_muonh": {
+      "final_learning_rate": 5.538461664400529e-06,
+      "first_learning_rate": 0.015236307866871357,
+      "first_step": 500,
+      "label": "MuonH",
+      "last_step": 3250,
+      "log_dir": "legacy_tb_logs/muon3_record_best_3250/muonh-recordbest-seed0-steps3250",
+      "point_count": 847,
+      "tag": "lr/optimizer1_group0"
+    },
+    "standard_muonwd": {
+      "final_learning_rate": 1.0989010661432985e-05,
+      "first_learning_rate": 0.02500000037252903,
+      "first_step": 503,
+      "label": "MuonWD",
+      "last_step": 3250,
+      "log_dir": "legacy_tb_logs/muon3_record_best_3250/muonwd-recordbest-seed0-steps3250",
+      "point_count": 837,
+      "tag": "lr/optimizer1_group0"
+    }
+  },
+  "source": "real TensorBoard scalar samples",
+  "step_range": [
+    500,
+    3250
+  ]
+}

@@ -1,0 +1,3 @@
+dataset,role,run_name,optimizer,schedule,seed,world_size,expected_steps,observed_steps,event_files,event_bytes,source_run
+nominal_effective_lr_identical_schedule,strict same-nominal-LR trajectory,muonwd-identical-lr0025-power1p2-seed0-steps3040,MuonWD,Identical power 1.2,0,16,3040,3040,4,613005852,tb_logs/muonwd_muonh_identical_lr_power12_16gpu/muonwd-identical-lr0025-power1p2-seed0-steps3040
+nominal_effective_lr_identical_schedule,strict same-nominal-LR trajectory,muonh-identical-lr0025-power1p2-seed0-steps3040,MuonH,Identical power 1.2,0,16,3040,3040,1,541870503,tb_logs/muonwd_muonh_identical_lr_power12_16gpu/muonh-identical-lr0025-power1p2-seed0-steps3040

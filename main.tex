@@ -1,0 +1,60 @@
+\documentclass[11pt, a4paper, logo, copyright, nonumbering]{ubi}
+
+\input{resources/packages}
+
+\input{resources/math_macro}
+
+\hypersetup{
+    colorlinks=true,            %链接颜色
+    linkcolor=blue,             %内部链接
+    filecolor=magenta,          %本地文档
+    urlcolor=cyan,              %网址链接
+    citecolor=purple,             % 引用颜色
+    pdftitle={Hyperball May Not Be a Free Lunch},
+    pdfauthor={Yihao Xiao, Jialong Sun, Zitian Gao, Zeming Wei, Chutian Wang, Ran Tao, Jiaye Teng, Bryan Dai},
+    pdfpagemode=FullScreen,
+    }
+
+\bibliographystyle{abbrvnat}
+
+\renewcommand{\today}{}
+\newcommandx{\info}[2][1=]{\todo[linecolor=red,backgroundcolor=red!25,bordercolor=red,#1]{#2}}
+
+\title{\centering Hyperball May Not Be a Free Lunch}
+
+\author{
+\normalfont Yihao Xiao\textsuperscript{1,5,\ensuremath{\dagger}},
+Jialong Sun\textsuperscript{4,\ensuremath{\dagger}},
+Zitian Gao\textsuperscript{1}, Zeming Wei\textsuperscript{2},
+Chutian Wang\textsuperscript{3}, Ran Tao\textsuperscript{1},
+Jiaye Teng\textsuperscript{5}, Bryan Dai\textsuperscript{1,*}\\
+\normalfont\small
+\textsuperscript{1}IQuest Research; \textsuperscript{2}Peking University;\\
+\normalfont\small\textsuperscript{3}Sun Yat-sen University;
+
+\textsuperscript{4}Shenzhen University of Advanced Technology\\
+\normalfont\small\textsuperscript{5}Shanghai University of Finance and Economics\\
+\normalfont\small\textsuperscript{\ensuremath{\dagger}}Equal contribution;
+\textsuperscript{*}Corresponding author
+}
+
+\input{sections/abstract}
+
+
+\begin{document}
+\begin{CJK*}{UTF8}{gbsn}
+
+\maketitle
+
+\input{sections/paper}
+
+\newpage
+
+\bibliography{hyperball.bib}
+
+\newpage
+\appendix
+
+
+\end{CJK*}
+\end{document}

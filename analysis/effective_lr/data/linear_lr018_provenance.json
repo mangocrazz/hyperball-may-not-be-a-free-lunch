@@ -1,0 +1,44 @@
+[
+  {
+    "optimizer": "MuonWD",
+    "seed": 0,
+    "steps": 3040,
+    "source_run": "tb_logs/muonwd_muonh_linear_lr018_decomposition_16gpu/muonwd-linear-lr018-decomposition-seed0-steps3040",
+    "event_files": [
+      "legacy_tb_logs/muonwd_muonh_linear_lr018_decomposition_16gpu/muonwd-linear-lr018-decomposition-seed0-steps3040/events.out.tfevents.1784725622.nanogpt-linear018-16g-muonwd-s0-5eb98485-master-0.510.0"
+    ],
+    "schedule": "matrix eta: 0.18 * (1 - (step-1)/(3040-1)); final logged eta=0",
+    "tags": [
+      "decomposition/weight_norm/matrix",
+      "decomposition/update_norm/matrix",
+      "decomposition/cosine/matrix",
+      "decomposition/eta/matrix",
+      "decomposition/alpha/matrix",
+      "effective-lr/norm/matrix",
+      "effective-lr/angular/matrix",
+      "effective-lr/angular-deg/matrix",
+      "effective-lr/eta_eff_phi/matrix"
+    ]
+  },
+  {
+    "optimizer": "MuonH",
+    "seed": 0,
+    "steps": 3040,
+    "source_run": "tb_logs/muonwd_muonh_linear_lr018_decomposition_16gpu/muonh-linear-lr018-decomposition-seed0-steps3040",
+    "event_files": [
+      "legacy_tb_logs/muonwd_muonh_linear_lr018_decomposition_16gpu/muonh-linear-lr018-decomposition-seed0-steps3040/events.out.tfevents.1784726006.nanogpt-linear018-16g-muonh-s0-620e01dc-master-0.510.0"
+    ],
+    "schedule": "matrix eta: 0.18 * (1 - (step-1)/(3040-1)); final logged eta=0",
+    "tags": [
+      "decomposition/weight_norm/matrix",
+      "decomposition/update_norm/matrix",
+      "decomposition/cosine/matrix",
+      "decomposition/eta/matrix",
+      "decomposition/alpha/matrix",
+      "effective-lr/norm/matrix",
+      "effective-lr/angular/matrix",
+      "effective-lr/angular-deg/matrix",
+      "effective-lr/eta_eff_phi/matrix"
+    ]
+  }
+]

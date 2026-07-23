@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.DS_Store
+iquest_research_full.pdf
+
+# FineWeb10B is downloaded separately and is much too large for Git.
+data/fineweb10B/
+
+# Runtime products.
+outputs/
+checkpoints/
+tb_logs/
+*.log
+
+# LaTeX build products. The released main.pdf is tracked explicitly.
+build/
+tmp/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+
+# The plotting packages embed a full font in every SVG. PDF and PNG releases
+# are tracked; regenerate SVG locally when needed.
+analysis/**/figures/*.svg
+analysis/alignment/figures/Hyperball_may_not_be_free_lunch/

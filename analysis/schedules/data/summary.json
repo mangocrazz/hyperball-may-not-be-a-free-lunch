@@ -1,0 +1,50 @@
+{
+  "deduplication": "latest wall_time per step",
+  "runs": {
+    "muonh_w100_h100_p04": {
+      "best_step": 3250,
+      "best_validation_loss": 3.275655508041382,
+      "final_validation_loss": 3.275655508041382,
+      "first_step": 500,
+      "label": "MuonH-Ours",
+      "last_step": 3250,
+      "log_dir": "legacy_tb_logs/muonh_warmup100_hold100_power04_peak003_16gpu_3250/muonh-16gpu-warmup100-hold100-peak003-power04-floor1e-5-seed1-steps3250",
+      "point_count": 111
+    },
+    "muonh_w100_p05": {
+      "best_step": 3250,
+      "best_validation_loss": 3.276320695877075,
+      "final_validation_loss": 3.276320695877075,
+      "first_step": 500,
+      "label": "MuonH-Z",
+      "last_step": 3250,
+      "log_dir": "legacy_tb_logs/muonh_power05_peak003_16gpu_3250/muonh-16gpu-warmup100-peak003-power05-floor1e-5-seed1-steps3250",
+      "point_count": 111
+    },
+    "standard_muonh": {
+      "best_step": 3250,
+      "best_validation_loss": 3.2802817821502686,
+      "final_validation_loss": 3.2802817821502686,
+      "first_step": 500,
+      "label": "MuonH",
+      "last_step": 3250,
+      "log_dir": "legacy_tb_logs/muon3_record_best_3250/muonh-recordbest-seed0-steps3250",
+      "point_count": 23
+    },
+    "standard_muonwd": {
+      "best_step": 3250,
+      "best_validation_loss": 3.2782254219055176,
+      "final_validation_loss": 3.2782254219055176,
+      "first_step": 500,
+      "label": "MuonWD",
+      "last_step": 3250,
+      "log_dir": "legacy_tb_logs/muon3_record_best_3250/muonwd-recordbest-seed0-steps3250",
+      "point_count": 23
+    }
+  },
+  "step_range": [
+    500,
+    3250
+  ],
+  "tag": "validation/loss"
+}
