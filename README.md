@@ -1,8 +1,8 @@
 # Hyperball May Not Be a Free Lunch
 
-This repository contains the paper source, the exact NanoGPT training programs,
-released scalar data, and plotting code for the experiments in **Hyperball May
-Not Be a Free Lunch**.
+This repository contains the exact NanoGPT training programs, released scalar
+data, and plotting code for the experiments in **Hyperball May Not Be a Free
+Lunch**. The manuscript and its LaTeX sources are intentionally not included.
 
 The repository has two reproduction levels:
 
@@ -24,7 +24,7 @@ The repository has two reproduction levels:
 The exact hyperparameters, seeds, horizons, hardware assumptions, and expected
 outputs are listed in [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
 
-## Recreate every paper figure
+## Recreate every experiment figure
 
 ```bash
 python -m venv .venv
@@ -34,7 +34,7 @@ bash scripts/reproduce_figures.sh
 ```
 
 The command writes reproducible figures inside the three `analysis/*/figures`
-directories. The LaTeX source uses the released PDFs under `Figure/`.
+directories.
 
 ## Prepare FineWeb10B
 
@@ -54,14 +54,14 @@ dataset itself is intentionally not stored in Git.
 Examples:
 
 ```bash
-# Effective-LR decomposition pair, 16 GPUs in the paper.
+# Effective-LR decomposition pair, originally run on 16 GPUs.
 bash experiments/effective_lr/run.sh linear muonwd
 bash experiments/effective_lr/run.sh linear muonh
 
 # Full 3,250-step bidirectional alignment pipeline, 8 GPUs.
 bash experiments/alignment/run_pipeline.sh
 
-# Paper schedule comparisons.
+# Schedule comparisons.
 bash experiments/schedules/run.sh record_muonwd
 bash experiments/schedules/run.sh record_muonh
 bash experiments/schedules/run.sh muonh_z
@@ -103,15 +103,14 @@ launchers.
 
 The trainers descend from the simplified optimization track in
 [KellerJordan/modded-nanogpt](https://github.com/KellerJordan/modded-nanogpt).
-The repository preserves the source snapshots actually used for the paper,
-including the MuonH implementation associated with upstream PR #343 and the
-schedule comparison associated with PR #345. Released CSVs retain the original
-run-selection and event provenance.
+The repository preserves the source snapshots actually used for the reported
+experiments, including the MuonH implementation associated with upstream PR
+#343 and the schedule comparison associated with PR #345. Released CSVs retain
+the original run-selection and event provenance.
 
 ## Repository layout
 
 ```text
-Figure/                 PDFs embedded by the paper
 analysis/               CSV-only plotting and export packages
 data/                   FineWeb10B downloader; downloaded shards are ignored
 docs/                   exact experiment and artifact mapping
@@ -119,7 +118,6 @@ experiments/
   effective_lr/         constant, power-1.2, and linear-decomposition runs
   alignment/            reference runs, target export, and aligned candidates
   schedules/            baseline and alternative MuonH schedules
-sections/               paper body and abstract
 scripts/                one-command figure reproduction and smoke checks
 ```
 
