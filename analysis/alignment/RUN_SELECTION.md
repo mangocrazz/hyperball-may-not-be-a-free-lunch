@@ -2,6 +2,8 @@
 
 This note records why the packaged figures use 12 particular runs even though
 the workspace contains many more MuonH/MuonWD/Hyperball experiments.
+Source-run directory names in this release are anonymous aliases; when
+re-exporting from private TensorBoard logs, place the runs under these names.
 
 ## Strict same-nominal-LR figure
 
@@ -25,7 +27,7 @@ because their MuonH LR cap is 0.030 rather than 0.025.
 
 Selected:
 
-- `tb_logs/muon3_efflr_alignstep_pr343_v2/{muon,muonwd,muonh}-seed0-steps5000`
+- `tb_logs/muon3_efflr_alignstep_native_v2/{muon,muonwd,muonh}-seed0-steps5000`
 - `tb_logs/muon3_efflr_power12_8gpu/{muon,muonwd,muonh}-seed0-steps3040`
 
 These are the six targets referenced by
@@ -35,8 +37,8 @@ These are the six targets referenced by
 
 Not selected:
 
-- `muon3_efflr_compare`, `muon3_efflr_alignstep_pr343`, and the smoke roots are
-  superseded setup/logger iterations. `alignstep_pr343_v2` is the completed,
+- `muon3_efflr_compare`, `muon3_efflr_alignstep_native`, and the smoke roots are
+  superseded setup/logger iterations. `alignstep_native_v2` is the completed,
   retry-deduplicated final native-schedule source.
 - `muon3_efflr_power12_16gpu` is a different topology and contains many
   preemption/retry fragments. Comparing it against an 8-GPU native run would

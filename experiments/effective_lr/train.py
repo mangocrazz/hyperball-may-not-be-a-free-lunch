@@ -1,7 +1,7 @@
 """
 train_gpt_simple.py
 
-This file descends from the [NanoGPT speedrun](https://github.com/KellerJordan/modded-nanogpt).
+This file is adapted from the NanoGPT speedrun codebase; see LICENSE.
 It was prepared as a simplified version of the speedrun for use in neural net optimization research.
 """
 
@@ -367,7 +367,7 @@ else:
             p.data.zero_()
 
 # create the optimizer(s)
-# PR #343 auxiliary AdamW defaults, shared by all arms so the matrix optimizer
+# Auxiliary AdamW defaults, shared by all arms so the matrix optimizer
 # remains the controlled difference in this comparison.
 optimizer1 = AdamW([dict(params=[model.embed.weight],
                              lr=float(os.environ.get("TRACK3_AUX_EMBED_LR", "0.910")),
@@ -412,8 +412,8 @@ for opt in optimizers:
     for group in opt.param_groups:
         group["initial_lr"] = group["lr"]
 
-# Shared power-1.2 schedule supplied for the alignment experiment. PR #343 is
-# still the MuonH update reference; only its learning-rate schedule is replaced.
+# Shared power-1.2 schedule supplied for the alignment experiment. The MuonH
+# update rule is unchanged; only its learning-rate schedule is replaced.
 def _lr(step, initial_lr, power_c, power=1.0):
     t_end = FINAL_SCHEDULE_STEPS
     flat_lr = initial_lr

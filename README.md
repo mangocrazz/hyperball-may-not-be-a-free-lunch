@@ -101,12 +101,9 @@ launchers.
 
 ## Provenance
 
-The trainers descend from the simplified optimization track in
-[KellerJordan/modded-nanogpt](https://github.com/KellerJordan/modded-nanogpt).
-The repository preserves the source snapshots actually used for the reported
-experiments, including the MuonH implementation associated with upstream PR
-#343 and the schedule comparison associated with PR #345. Released CSVs retain
-the original run-selection and event provenance.
+The trainers are adapted from the NanoGPT speedrun codebase. The repository
+preserves the source snapshots actually used for the reported experiments.
+Released CSVs retain the run selection and non-identifying event provenance.
 
 ## Repository layout
 

@@ -25,7 +25,6 @@ PURPLE = "#8B6FB6"
 def _font_path() -> Path:
     candidates = [
         os.environ.get("OPENAI_SANS_PATH", ""),
-        "/volume/pt-train/users/ztgao/fonts/OpenAISans-Light.ttf",
     ]
     for candidate in candidates:
         if candidate and Path(candidate).is_file():
